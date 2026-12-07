@@ -7,15 +7,20 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <div class="main">
-        <div class="div_cep">
-            <p>CEP: <input type="text" name="txtCEP" id="txtCEP" placeholder="00000-000"></p>
-        </div>
-        <div class="div_res">
-
-        </div>
-    </div>
     
+    <main>
+        <h1>Buscador de CEP</h1>
+        <section class="secCEP">
+            <p>CEP: <input type="text" name="txtCEP" id="txtCEP" placeholder="00000-000"></p>
+            <form action="buscarCEP()" method="post">
+                <input type="button" value="Buscar">
+            </form>
+        </section>
+        <section class="secResultado">
+
+        </section>
+    </main>
+
     <script src="assets/js/main.js"></script>
 </body>
 </html>
