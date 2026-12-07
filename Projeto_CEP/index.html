@@ -9,13 +9,24 @@
 <body>
     
     <main>
-        <h1>Buscador de CEP</h1>
-        <section class="secCEP">
-            <form>
-                <p>CEP: <input type="text" name="txtCEP" id="txtCEP" placeholder="00000-000"></p>
-                <button type="submit">Buscar CEP</button>
-            </form>
-        </section>
+    <h1>Buscador de CEP</h1>
+
+    <section class="secCEP">
+        <form id="formCEP">
+            <p>
+                <label for="txtCEP">CEP:</label>
+                <input 
+                    type="text" 
+                    name="txtCEP" 
+                    id="txtCEP" 
+                    placeholder="00000-000"
+                    maxlength="9"
+                >
+            </p>
+
+            <button type="submit">Buscar CEP</button>
+        </form>
+    </section>
         <section class="secResultado">
 
         </section>
