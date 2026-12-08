@@ -14,8 +14,29 @@ txtCEP.addEventListener('input', (e) => {
     e.target.value = value;
 });
 
+function validarCEP(cep) {
+    if (typeof cep !== 'string') {
+        return false;
+    }
+
+    const cepLimpo = cep.replace(/\D/g, '');
+
+    if (cepLimpo.length !== 8) {
+        return false;
+    }
+
+    return cepLimpo;
+}
+
 async function envioForm(cep) {
-    console.log(cep)
+    try {
+        const valCep = validarCEP(cep)
+        if (!valCep) {
+            throw new Error('CEP invalido! deve conter 8 dígitos!')
+        }
+    } catch (error) {
+        console.log(`${error.message}`)
+    }
 }
 
 
