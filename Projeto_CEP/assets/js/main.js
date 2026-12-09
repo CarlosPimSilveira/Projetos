@@ -61,9 +61,11 @@ async function envioForm(cep) {
             throw new Error('CEP não encontrado!')
         }        
 
+        p1.innerText = ''
         
     } catch (error) {
         console.log(`${error.message}`)
+        p1.innerText = 'Erro ao carregar CEP'
     } finally {
         ligarItens()
     }
