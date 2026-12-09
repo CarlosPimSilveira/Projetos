@@ -35,7 +35,7 @@ function desligaItens() {
 }
 
 function ligarItens() {
-    btnEnviar.disabled = true;
+    btnEnviar.disabled = false;
 }
 
 async function envioForm(cep) {
@@ -46,7 +46,7 @@ async function envioForm(cep) {
         }
 
         desligaItens()
-
+        resultado.textContent = ''
         const p1 = document.createElement('p')
         p1.classList.add('p1-carregando')
         p1.innerText = 'Buscando CEP!'
