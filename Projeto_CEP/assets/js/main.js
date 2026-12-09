@@ -30,13 +30,28 @@ function validarCEP(cep) {
     return cepLimpo;
 }
 
+function desligaItens() {
+    btnEnviar.disabled = true;
+}
+
 async function envioForm(cep) {
     try {
         const valCep = validarCEP(cep)
         if (!valCep) {
             throw new Error('CEP invalido! deve conter 8 dígitos!')
         }
-        
+
+        desligaItens()
+
+        const achaCEP = await fetch(`https://viacep.com.br/ws/${valCep}/json/`)
+        if (!achaCEP.ok) {
+            throw new Error('Erro ao consultar o CEP na API!')
+        }
+        const dados = await achaCEP.json()
+        if(dados.erro) {
+            throw new Error('CEP não encontrado!')
+        }
+        console.log(dados.cep)
     } catch (error) {
         console.log(`${error.message}`)
     }
