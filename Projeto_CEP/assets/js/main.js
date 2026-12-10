@@ -75,8 +75,8 @@ async function envioForm(cep) {
         })
 
         p2.innerText = 'CEP: ' + dados.cep
-        p3.innerText = 'Rua: ' + dados.logradouro || 'Não informado!'
-        p4.innerText = 'Bairro: ' + dados.bairro  || 'Não informado!'
+        p3.innerText = 'Rua: ' + (dados.logradouro || 'Não informado!')
+        p4.innerText = 'Bairro: ' + (dados.bairro  || 'Não informado!')
         p5.innerText = 'Cidade: ' + dados.localidade
         p6.innerText = 'UF: ' + dados.uf
         paragrafos.forEach(p => {
@@ -86,6 +86,7 @@ async function envioForm(cep) {
     } catch (error) {
         resultado.textContent = ''
         const p7 = document.createElement('p')
+        p7.classList.add('p-Erro')
         p7.innerText = error.message
         resultado.appendChild(p7)
     } finally {
