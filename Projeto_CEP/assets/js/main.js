@@ -62,7 +62,29 @@ async function envioForm(cep) {
         }        
 
         p1.innerText = ''
-        
+
+        resultado.textContent = ''
+        const p2 = document.createElement('p')
+        const p3 = document.createElement('p')
+        const p4 = document.createElement('p')
+        const p5 = document.createElement('p')
+        const p6 = document.createElement('p')
+
+        const paragrafos = [p2, p3, p4, p5, p6]
+
+        paragrafos.forEach(p => {
+            p.classList.add('p-retornoCEP')
+        })
+
+        p2.innerText = 'CEP: ' + dados.cep
+        p3.innerText = 'Rua: ' + dados.logradouro
+        p4.innerText = 'Bairro: ' + dados.bairro
+        p5.innerText = 'Cidade: ' + dados.localidade
+        p6.innerText = 'UF: ' + dados.uf
+        paragrafos.forEach(p => {
+            resultado.appendChild(p)
+        })
+
     } catch (error) {
         console.log(`${error.message}`)
         p1.innerText = 'Erro ao carregar CEP'
