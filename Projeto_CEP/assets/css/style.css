@@ -1,6 +1,6 @@
 @charset "UTF-8";
 
-* {
+body {
     background-color: #071A2C;
 }
 
@@ -27,9 +27,23 @@
 }
 
 .card {
+    color: white;
     padding: 30px;
     border: 2px solid #173B70; 
     border-radius: 50px;
-    box-shadow: 10px 5px 5px rgb(177, 177, 177);
+    box-shadow: 10px 5px 5px #0B2142;
     background-color: #0B2142;
+}
+
+.cep-Cor {
+    color: #16A8FF;
+}
+
+.btnEnviar {
+    background-color: #173B70;
+}
+
+.btnEnviar:hover {
+    background-color: #071A2C;
+    cursor: pointer;
 }
