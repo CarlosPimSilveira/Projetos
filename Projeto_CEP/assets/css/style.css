@@ -33,7 +33,7 @@ body {
     padding: 30px;
     border: 2px solid #173B70; 
     border-radius: 50px;
-    box-shadow: 10px 5px 5px rgb(16, 15, 15);
+    box-shadow: 4px 5px 5px rgb(16, 15, 15);
     background-color: #0B2142;
 }
 
@@ -54,4 +54,17 @@ body {
     background-color: #071A2C;
     cursor: pointer;
     transform: scale(1.05);
+}
+
+#txtCEP{
+    padding: 5px;
+    border-radius: 8px;
+    background-color: #173B70;
+    border: none;
+}
+
+#txtCEP:focus {
+    background-color: #16A8FF;
+    border: none;
+    outline: none;
 }
