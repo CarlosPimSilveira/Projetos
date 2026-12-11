@@ -61,10 +61,16 @@ body {
     border-radius: 8px;
     background-color: #173B70;
     border: none;
+    color: white;
+}
+
+#txtCEP::placeholder {
+    color: #999999;
+    font-style: italic;
 }
 
 #txtCEP:focus {
-    background-color: #16A8FF;
+    background-color: #50baf8;
     border: none;
     outline: none;
 }
