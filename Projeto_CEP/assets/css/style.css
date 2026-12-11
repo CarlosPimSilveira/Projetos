@@ -33,7 +33,7 @@ body {
     padding: 30px;
     border: 2px solid #173B70; 
     border-radius: 50px;
-    box-shadow: 10px 5px 5px #0B2142;
+    box-shadow: 10px 5px 5px rgb(16, 15, 15);
     background-color: #0B2142;
 }
 
