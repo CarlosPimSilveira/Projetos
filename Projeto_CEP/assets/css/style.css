@@ -1,5 +1,25 @@
 @charset "UTF-8";
 
+.main-busca {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    gap: 20px;
+}
 
+#formCEP {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid #000000; 
+    box-shadow: 10px 5px 5px black;
+}
 
-
+#formCEP p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
