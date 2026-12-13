@@ -6,3 +6,7 @@ const btnAnterior = document.querySelector('.btnAnterior')
 const btnProximo = document.querySelector('.btnProximo')
 
 
+formPoke.addEventListener('submit', (evento) => {
+    evento.preventDefault()
+    envioForm(txtPoke.value)
+})
