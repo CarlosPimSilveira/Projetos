@@ -14,7 +14,7 @@ function validarPoke(valor) {
         return null;
     }
 
-    const txt = String(valor).trim();
+    const txt = String(valor.toLowerCase()).trim();
 
     if (txt.length === 0) {
         return null;
@@ -28,6 +28,15 @@ formPoke.addEventListener('submit', (evento) => {
     envioForm(txtPoke.value)
 })
 
+function desligaItens() {
+    btnEnviar.disabled = true;
+}
+
+function ligarItens() {
+    btnEnviar.disabled = false;
+}
+
+
 async function envioForm(poke) {
     try {
         const pokeLimpo = validarPoke(poke);
@@ -35,7 +44,13 @@ async function envioForm(poke) {
             throw new Error('Nome ou ID invalido!');
         }
 
+        desligaItens()
         secResultado.textContent = ''
+        const p1 = document.createElement('p')
+        p1.classList.add('p1-carregando')
+        p1.innerText = 'Buscando pokémon...'
+        resultado.appendChild(p1)
+
         const achaPoke = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokeLimpo}`)
         if(!achaPoke.ok) {
             throw new Error('Pokémon não encontrado!')
@@ -45,5 +60,7 @@ async function envioForm(poke) {
         console.log(dados)
     } catch (error) {
         console.log(`${error.message}`)
+    } finally {
+        ligarItens()
     }
 }
