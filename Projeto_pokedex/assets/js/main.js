@@ -36,12 +36,14 @@ async function envioForm(poke) {
         }
 
         secResultado.textContent = ''
-        const achaPoke = await fetch(`https://pokeapi.co/api/v2/pokemon/${poke.toLowerCase()}`)
+        const achaPoke = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokeLimpo}`)
         if(!achaPoke.ok) {
             throw new Error('Pokémon não encontrado!')
         }
-        console.log(poke)
+
+        const dados = await achaPoke.json()
+        console.log(dados)
     } catch (error) {
-        
+        console.log(`${error.message}`)
     }
 }
