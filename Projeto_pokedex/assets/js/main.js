@@ -59,9 +59,10 @@ async function envioForm(poke) {
 
         const img = document.createElement('img')
         img.classList.add('img-poke')
-        
+        secResultado.textContent = ''
         const dados = await achaPoke.json()
-        img.src = dados.sprites.front_default
+        img.src = dados.sprites.other['official-artwork'].front_default
+        img.alt = dados.name
         secResultado.appendChild(img)
         console.log(dados)
     } catch (error) {
