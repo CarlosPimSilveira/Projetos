@@ -37,6 +37,11 @@ async function envioForm() {
             throw new Error('Nome ou ID invalido!');
         }
 
+        secResultado.textContent = ''
+        const achaPoke = await fetch(`https://pokeapi.co/api/v2/pokemon/${poke.toLowerCase()}`)
+        if(!achaPoke.ok) {
+            throw new Error('Pokémon não encontrado!')
+        }
 
     } catch (error) {
         
