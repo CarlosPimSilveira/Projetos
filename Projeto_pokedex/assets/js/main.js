@@ -23,16 +23,14 @@ function validarPoke(valor) {
     return txt;
 }
 
-
-
 formPoke.addEventListener('submit', (evento) => {
     evento.preventDefault()
     envioForm(txtPoke.value)
 })
 
-async function envioForm() {
+async function envioForm(poke) {
     try {
-        const pokeLimpo = validarPoke(txtPoke);
+        const pokeLimpo = validarPoke(poke);
         if (!pokeLimpo) {
             throw new Error('Nome ou ID invalido!');
         }
@@ -42,7 +40,7 @@ async function envioForm() {
         if(!achaPoke.ok) {
             throw new Error('Pokémon não encontrado!')
         }
-
+        console.log(poke)
     } catch (error) {
         
     }
