@@ -46,17 +46,22 @@ async function envioForm(poke) {
 
         desligaItens()
         secResultado.textContent = ''
-        const p1 = document.createElement('p')
-        p1.classList.add('p1-carregando')
-        p1.innerText = 'Buscando pokémon...'
-        resultado.appendChild(p1)
 
         const achaPoke = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokeLimpo}`)
         if(!achaPoke.ok) {
             throw new Error('Pokémon não encontrado!')
         }
+        const p1 = document.createElement('p')
+        p1.classList.add('p1-carregando')
+        p1.innerText = 'Buscando pokémon...'
+        secResultado.appendChild(p1)
 
+        const img = document.createElement('img')
+        img.classList.add('img-poke')
+        
         const dados = await achaPoke.json()
+        img.src = achaPoke.sprites.front_default
+        secResultado.appendChild(img)
         console.log(dados)
     } catch (error) {
         console.log(`${error.message}`)
