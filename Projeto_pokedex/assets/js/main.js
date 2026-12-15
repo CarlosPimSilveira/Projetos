@@ -5,14 +5,24 @@ const btnEnviar = document.querySelector('.btnEnviar')
 const btnAnterior = document.querySelector('.btnAnterior')
 const btnProximo = document.querySelector('.btnProximo')
 
-function validarTexto(txt) {
-    if (typeof txt !== 'string') {
-        return false;
+function validarPoke(valor) {
+    if (typeof valor !== 'string' && typeof valor !== 'number') {
+        return null;
     }
 
-    const textoLimpo = txt.trim();
-    return textoLimpo.length > 0;
+    if (typeof valor === 'number' && Number.isNaN(valor)) {
+        return null;
+    }
+
+    const txt = String(valor).trim();
+
+    if (txt.length === 0) {
+        return null;
+    }
+
+    return txt;
 }
+
 
 
 formPoke.addEventListener('submit', (evento) => {
@@ -22,10 +32,12 @@ formPoke.addEventListener('submit', (evento) => {
 
 async function envioForm() {
     try {
-        const valPoke = validarCEP(txtPoke)
-        if (!valPoke) {
-            throw new Error('Nome ou ID invalido!')
+        const pokeLimpo = validarPoke(txtPoke);
+        if (!pokeLimpo) {
+            throw new Error('Nome ou ID invalido!');
         }
+
+
     } catch (error) {
         
     }
