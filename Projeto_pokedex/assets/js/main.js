@@ -61,10 +61,19 @@ async function envioForm(poke) {
         img.classList.add('img-poke')
         secResultado.textContent = ''
         const dados = await achaPoke.json()
-        img.src = dados.sprites.other['official-artwork'].front_default
+        img.src = dados.sprites.other['official-artwork'].front_default || dados.sprites.front_default
         img.alt = dados.name
+
+        const div = document.createElement('div')
+        div.classList.add('div-types')
+        const pTipo = document.createElement('p')
+        pTipo.classList.add('p-DivType')
+        let tipoPoke = dados.types.map((tip) => tip.type.name).join(', ')
+        pTipo.innerText = `Tipo: ${tipoPoke}`
+        div.appendChild(pTipo)
+
+        secResultado.appendChild(div)
         secResultado.appendChild(img)
-        console.log(dados)
     } catch (error) {
         secResultado.textContent = ''
         console.log(`${error.message}`)
