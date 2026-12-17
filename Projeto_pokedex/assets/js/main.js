@@ -66,9 +66,13 @@ async function envioForm(poke) {
 
         const div = document.createElement('div')
         const pTipo = document.createElement('p')
+        const pName = document.createElement('p')
         div.classList.add('div-types')
         pTipo.classList.add('p-DivType', 'pTipo')
+        pName.classList.add('infPoke')
         pTipo.innerText = 'Tipo: '
+        pName.innerText = dados.name
+        div.appendChild(pName)
         div.appendChild(pTipo)
         dados.types.forEach((tipo) => {
             const span = document.createElement('span')
