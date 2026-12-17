@@ -65,29 +65,18 @@ async function envioForm(poke) {
         img.alt = dados.name
 
         const div = document.createElement('div')
-        div.classList.add('div-types')
-
         const pTipo = document.createElement('p')
-        const pTipo1 = document.createElement('p')
-        const pTipo2 = document.createElement('p')
-
+        div.classList.add('div-types')
         pTipo.classList.add('p-DivType', 'pTipo')
-        pTipo1.classList.add('p-DivType')
-        pTipo2.classList.add('p-DivType')
-
-        const paragrafos = [pTipo1, pTipo2]
-
-        dados.types.forEach((tipo, ind) => {
-            const span = document.createElement('span')
-            span.innerText = tipo.type.name
-
-            paragrafos[ind].appendChild(span)
-        })
-
         pTipo.innerText = 'Tipo: '
         div.appendChild(pTipo)
-        div.appendChild(pTipo1)
-        div.appendChild(pTipo2)
+        dados.types.forEach((tipo, ind) => {
+            const span = document.createElement('span')
+            span.innerText = `${tipo.type.name}`
+            span.classList.add(tipo.type.name, 'DivType')
+            div.appendChild(span)
+        })
+
 
         secResultado.appendChild(div)
         secResultado.appendChild(img)
