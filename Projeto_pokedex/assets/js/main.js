@@ -55,7 +55,7 @@ async function envioForm(poke) {
         const achaPoke = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokeLimpo}`)
         if(!achaPoke.ok) {
             throw new Error('Pokémon não encontrado!')
-        }
+        }                  
 
         const img = document.createElement('img')
         img.classList.add('img-poke')
@@ -66,11 +66,24 @@ async function envioForm(poke) {
 
         const div = document.createElement('div')
         div.classList.add('div-types')
+
         const pTipo = document.createElement('p')
-        pTipo.classList.add('p-DivType')
-        let tipoPoke = dados.types.map((tip) => tip.type.name).join(', ')
-        pTipo.innerText = `Tipo: ${tipoPoke}`
+        const pTipo1 = document.createElement('p')
+        const pTipo2 = document.createElement('p')
+
+        pTipo.classList.add('p-DivType', 'pTipo')
+        pTipo1.classList.add('p-DivType')
+        pTipo2.classList.add('p-DivType')
+
+        const paragrafos = [pTipo1, pTipo2]
+
+        dados.types.forEach((tipo, ind) => {
+            paragrafos[ind].innerText = tipo.type.name
+        })
+        pTipo.innerText = 'Tipo: '
         div.appendChild(pTipo)
+        div.appendChild(pTipo1)
+        div.appendChild(pTipo2)
 
         secResultado.appendChild(div)
         secResultado.appendChild(img)
