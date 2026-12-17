@@ -88,7 +88,7 @@ async function envioForm(poke) {
 
         secResultado.appendChild(IdPoke)
         secResultado.appendChild(pName)
-        secResultado.appendChild(pTipo)
+        div.appendChild(pTipo)
         secResultado.appendChild(pAltura)
         secResultado.appendChild(pPeso)
         dados.types.forEach((tipo) => {
@@ -103,7 +103,10 @@ async function envioForm(poke) {
         secResultado.appendChild(img)
     } catch (error) {
         secResultado.textContent = ''
-        console.log(`${error.message}`)
+        const pError = document.createElement('p')
+        pError.classList.add('p-Erro')
+        pError.innerText = error.message
+        secResultado.appendChild(pError)
     } finally {
         ligarItens()
     }
