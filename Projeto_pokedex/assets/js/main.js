@@ -66,10 +66,19 @@ async function envioForm(poke) {
 
         const div = document.createElement('div')
         const pTipo = document.createElement('p')
+        const IdPoke = document.createElement('p')
         const pName = document.createElement('p')
+        const pAltura = document.createElement('p')
+        const pPeso = document.createElement('p')
+        let pHab = document.createElement('p')
+        
         div.classList.add('div-types')
         pTipo.classList.add('p-DivType', 'pTipo')
         pName.classList.add('infPoke')
+        IdPoke.classList.add('infPoke')
+        pAltura.classList.add('infPoke')
+        pPeso.classList.add('infPoke')
+        pHab = dados.abilities.map((hab) => hab.ability.name).join(', ')
         pTipo.innerText = 'Tipo: '
         pName.innerText = dados.name
         div.appendChild(pName)
