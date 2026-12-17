@@ -78,11 +78,20 @@ async function envioForm(poke) {
         IdPoke.classList.add('infPoke')
         pAltura.classList.add('infPoke')
         pPeso.classList.add('infPoke')
+
         pHab = dados.abilities.map((hab) => hab.ability.name).join(', ')
         pTipo.innerText = 'Tipo: '
+        IdPoke.innerText = dados.id
         pName.innerText = dados.name
+        pAltura.innerText = `${dados.height / 10} metros` 
+        pPeso.innerText = `${dados.weight / 10} kg` 
+
+        div.appendChild(IdPoke)
         div.appendChild(pName)
         div.appendChild(pTipo)
+        div.appendChild(pAltura)
+        div.appendChild(pPeso)
+        div.appendChild(pHab)
         dados.types.forEach((tipo) => {
             const span = document.createElement('span')
             span.innerText = `${tipo.type.name}`
