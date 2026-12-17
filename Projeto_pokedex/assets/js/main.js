@@ -78,8 +78,12 @@ async function envioForm(poke) {
         const paragrafos = [pTipo1, pTipo2]
 
         dados.types.forEach((tipo, ind) => {
-            paragrafos[ind].innerText = tipo.type.name
+            const span = document.createElement('span')
+            span.innerText = tipo.type.name
+
+            paragrafos[ind].appendChild(span)
         })
+
         pTipo.innerText = 'Tipo: '
         div.appendChild(pTipo)
         div.appendChild(pTipo1)
