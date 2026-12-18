@@ -30,7 +30,8 @@ formPoke.addEventListener('submit', (evento) => {
 })
 
 btnAnterior.addEventListener('click', (evento) => {
-    envioForm(pokemonAtual-1)
+    if (pokemonAtual > 1)
+        envioForm(pokemonAtual-1)
 })
 
 btnProximo.addEventListener('click', (evento) => {
