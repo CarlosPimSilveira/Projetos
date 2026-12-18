@@ -29,8 +29,12 @@ formPoke.addEventListener('submit', (evento) => {
     envioForm(txtPoke.value)
 })
 
-formPoke.addEventListener('button', (evento) => {
-    evento.preventDefault()
+btnAnterior.addEventListener('click', (evento) => {
+    envioForm(pokemonAtual-1)
+})
+
+btnProximo.addEventListener('click', (evento) => {
+    envioForm(pokemonAtual+1)
 })
 
 function desligaItens() {
@@ -107,7 +111,6 @@ async function envioForm(poke) {
         secResultado.appendChild(div)
         secResultado.appendChild(img)
         pokemonAtual = dados.id
-        console.log(pokemonAtual)
     } catch (error) {
         secResultado.textContent = ''
         const pError = document.createElement('p')
