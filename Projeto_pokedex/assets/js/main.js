@@ -4,6 +4,7 @@ const secResultado = document.querySelector('.secResultado')
 const btnEnviar = document.querySelector('.btnEnviar')
 const btnAnterior = document.querySelector('.btnAnterior')
 const btnProximo = document.querySelector('.btnProximo')
+let pokemonAtual = 1
 
 function validarPoke(valor) {
     if (typeof valor !== 'string' && typeof valor !== 'number') {
@@ -101,6 +102,8 @@ async function envioForm(poke) {
 
         secResultado.appendChild(div)
         secResultado.appendChild(img)
+        pokemonAtual = dados.id
+        console.log(pokemonAtual)
     } catch (error) {
         secResultado.textContent = ''
         const pError = document.createElement('p')
