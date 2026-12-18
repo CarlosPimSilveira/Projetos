@@ -29,6 +29,10 @@ formPoke.addEventListener('submit', (evento) => {
     envioForm(txtPoke.value)
 })
 
+formPoke.addEventListener('button', (evento) => {
+    evento.preventDefault()
+})
+
 function desligaItens() {
     btnEnviar.disabled = true;
 }
