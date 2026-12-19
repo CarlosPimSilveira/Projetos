@@ -24,26 +24,19 @@ function validarPoke(valor) {
     return txt;
 }
 
-formPoke.addEventListener('submit', (evento) => {
-    evento.preventDefault()
-    envioForm(txtPoke.value)
-})
 
-btnAnterior.addEventListener('click', (evento) => {
-    if (pokemonAtual > 1)
-        envioForm(pokemonAtual-1)
-})
-
-btnProximo.addEventListener('click', (evento) => {
-    envioForm(pokemonAtual+1)
-})
 
 function desligaItens() {
+    btnProximo.disabled = true;
+    btnAnterior.disabled = true;
     btnEnviar.disabled = true;
 }
 
 function ligarItens() {
     btnEnviar.disabled = false;
+    btnProximo.disabled = false;
+    if (pokemonAtual > 1)
+        btnAnterior.disabled = false;
 }
 
 
