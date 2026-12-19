@@ -29,6 +29,12 @@ formPoke.addEventListener('submit', (evento) => {
     envioForm(txtPoke.value)
 })
 
+btnAnterior.addEventListener('click', (evento) => {
+    if (pokemonAtual > 1)
+        envioForm(pokemonAtual-1)
+})
+
+
 
 function desligaItens() {
     btnProximo.disabled = true;
