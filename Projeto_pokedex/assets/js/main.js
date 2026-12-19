@@ -34,13 +34,11 @@ btnAnterior.addEventListener('click', (evento) => {
         envioForm(pokemonAtual-1)
 })
 
+btnProximo.addEventListener('click', (evento) => {
+    envioForm(pokemonAtual+1)
+})
 
 
-function desligaItens() {
-    btnProximo.disabled = true;
-    btnAnterior.disabled = true;
-    btnEnviar.disabled = true;
-}
 
 function ligarItens() {
     btnEnviar.disabled = false;
