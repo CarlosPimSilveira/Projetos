@@ -24,6 +24,10 @@ function validarPoke(valor) {
     return txt;
 }
 
+formPoke.addEventListener('submit', (evento) => {
+    evento.preventDefault()
+    envioForm(txtPoke.value)
+})
 
 
 function desligaItens() {
