@@ -1,2 +1,23 @@
 @charset "UTF-8";
 
+.main-poke {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    gap: 20px;
+}
+
+#formPoke {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#formPoke p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
