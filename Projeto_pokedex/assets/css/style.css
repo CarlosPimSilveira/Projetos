@@ -128,7 +128,53 @@ body {
 }
 
 .psychic {
-    background-color: ;
+    background-color: darkmagenta;
     color: black;
     font-size: 1.2em;
+}
+
+.rock {
+    background-color: peru;
+    color: black;
+    font-size: 1.2em;
+}
+
+.ground {
+    background-color: rgb(203, 118, 32);
+    color: black;
+    font-size: 1.2em;
+}
+
+.ghost {
+    background-color: blueviolet;
+    color: black;
+    font-size: 1.2em;
+}
+
+.dragon {
+    background-color: rgb(126, 15, 230);
+    color: black;
+    font-size: 1.2em;
+}
+
+.dark {
+    background-color: black;
+    color: white;
+    font-size: 1.2em;
+}
+
+.steel {
+    background-color: dimgray;
+    color: black;
+    font-size: 1.2em;
+}
+
+.fairy {
+    background-color: deeppink;
+    color: black;
+    font-size: 1.2em;
+}
+
+.fighting {
+    
 }
