@@ -66,3 +66,10 @@ body {
 .pTipo {
     margin: 0px;
 }
+
+.DivType {
+    padding: 5px;
+    border-radius: 16px;
+    text-transform: capitalize;
+}
+
