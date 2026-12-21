@@ -191,3 +191,12 @@ body {
 .btnProximo:active {
     transform: scale(0.96);
 }
+
+.btnEnviar:disabled,
+.btnAnterior:disabled,
+.btnProximo:disabled {
+    cursor: not-allowed;
+    background-color: rgba(51, 50, 50, 0.309);
+}
+
+.
