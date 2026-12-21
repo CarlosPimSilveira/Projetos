@@ -71,60 +71,44 @@ body {
     padding: 7px;
     border-radius: 16px;
     text-transform: capitalize;
+    color: black;
+    font-size: 1.2em;
 }
 
 .electric {
     background-color: gold;
-    color: black;
-    font-size: 1.2em;
 }
 
 .grass {
     background-color: forestgreen;
-    color: black;
-    font-size: 1.2em;
 }
 
 .poison {
     background-color: blueviolet;
-    color: black;
-    font-size: 1.2em;
 }
 
 .fire {
     background-color: brown;
-    color: black;
-    font-size: 1.2em;
 }
 
 .water {
     background-color: cornflowerblue;
-    color: black;
-    font-size: 1.2em;
 }
 
 .flying {
     background-color: deepskyblue;
-    color: black;
-    font-size: 1.2em;
 }
 
 .bug {
     background-color: darkgreen;
-    color: black;
-    font-size: 1.2em;
 }
 
 .normal {
     background-color: darkgray;
-    color: black;
-    font-size: 1.2em;
 }
 
 .ice {
     background-color: floralwhite;
-    color: black;
-    font-size: 1.2em;
 }
 
 .psychic {
