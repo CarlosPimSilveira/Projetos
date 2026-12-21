@@ -102,3 +102,28 @@ body {
     color: black;
     font-size: 1.2em;
 }
+
+.flying {
+    background-color: deepskyblue;
+    color: black;
+    font-size: 1.2em;
+}
+
+.bug {
+    background-color: darkgreen;
+    color: black;
+    font-size: 1.2em;
+}
+
+.normal {
+    background-color: darkgray;
+    color: black;
+    font-size: 1.2em;
+}
+
+.ice {
+    background-color: floralwhite;
+    color: black;
+    font-size: 1.2em;
+}
+
