@@ -176,5 +176,28 @@ body {
 }
 
 .fighting {
-    
+    background-color: tomato;
+    color: black;
+    font-size: 1.2em;
+}
+
+#txtPoke {
+    padding: 5px;
+    border-radius: 16px;
+    background-color: rgb(55, 55, 55);
+    color: white;
+    border: none;
+    cursor: text; 
+}
+
+#txtPoke:focus {
+    background-color: rgb(129, 128, 128);
+    color: black;
+    border: none;
+    outline: none;
+}
+
+#txtPoke:focus::placeholder {
+    color: black;
+    opacity: 1;
 }
