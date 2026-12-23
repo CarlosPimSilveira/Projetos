@@ -34,9 +34,18 @@ function ligarItens() {
 
 async function envioForm(git) {
     try {
-        
+        const valGit = validarGit(valGit)
+        if (!valGit) {
+            throw new Error('Perfil github invalido!')
+        }
+
+        desligaItens()
     } catch (error) {
-        
+            resultado.textContent = ''
+        const p7 = document.createElement('p')
+        p7.classList.add('p-Erro')
+        p7.innerText = error.message
+        resultado.appendChild(p7)
     } finally {
         ligarItens()
     }
