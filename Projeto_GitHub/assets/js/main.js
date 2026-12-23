@@ -45,6 +45,17 @@ async function envioForm(git) {
         p1.classList.add('p1-carregando')
         p1.innerText = 'Buscando perfil GitHub!'
         resultado.appendChild(p1)
+
+        const achaUser = await fetch(`https://api.github.com/users/${nome}`)
+        if(!achaUser.ok) {
+            throw new Error('Erro ao consultar o usuario na API')
+        }
+
+        const dados = await achaUser.json()
+        if(dados.erro) {
+            throw new Error('Perfil GitHub não encontrado!')
+        }    
+        
     } catch (error) {
             resultado.textContent = ''
         const p7 = document.createElement('p')
