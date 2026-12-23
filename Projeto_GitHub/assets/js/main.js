@@ -102,11 +102,13 @@ function renderizarPerfil(dados) {
     img.alt = dados.name || dados.login
     nome.innerText = dados.name || dados.login
     bio.innerText = dados.bio || 'Sem biografia'
-    seguidores.innerText = `${dados.followers} ${dados.following} ${dados.public_repos}`
+    seguidores.innerText = `Seguidores: ${dados.followers} Seguindo: ${dados.following} Repositórios: ${dados.public_repos}`
     targ.innerText = dados.html_url
     div.appendChild(img)
     div.appendChild(nome)
     div.appendChild(bio)
     div.appendChild(seguidores)
+    div.appendChild(targ)
+    resultado.appendChild(div)
 }
 
