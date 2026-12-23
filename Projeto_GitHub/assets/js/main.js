@@ -79,12 +79,14 @@ async function envioForm(git) {
 }
 
 function renderizarPerfil(dados) {
+    const div = document.createElement('div')
     const img = document.createElement('img')
     const nome = document.createElement('p')
     const bio = document.createElement('p')
     const seguidores = document.createElement('p')
     const targ = document.createElement('a')
 
+    div.classList.add('div-dados')
     img.classList.add('img-git')
     nome.classList.add('dados-git')
     bio.classList.add('dados-git')
@@ -99,5 +101,9 @@ function renderizarPerfil(dados) {
     bio.innerText = dados.bio || 'Sem biografia'
     seguidores.innerText = `${dados.followers} ${dados.following} ${dados.public_repos}`
     targ.innerText = dados.html_url
+    div.appendChild(img)
+    div.appendChild(nome)
+    div.appendChild(bio)
+    div.appendChild(seguidores)
 }
 
