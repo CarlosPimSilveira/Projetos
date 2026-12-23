@@ -92,8 +92,11 @@ function renderizarPerfil(dados) {
     bio.classList.add('dados-git')
     seguidores.classList.add('dados-git')
     targ.classList.add('dados-git')
-    targ.target = '_blank'
-    targ.rel = 'noopener noreferrer'
+        targ.href = dados.html_url;
+        targ.innerText = 'Ver perfil no GitHub';
+
+        targ.target = '_blank';
+        targ.rel = 'noopener noreferrer';
 
     img.src = dados.avatar_url
     img.alt = dados.name || dados.login
