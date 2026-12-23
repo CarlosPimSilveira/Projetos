@@ -7,5 +7,20 @@ form.addEventListener('submit', (evento) => {
     evento.preventDefault()
 })
 
+function validarGit(git) {
+    if (typeof git !== 'string') {
+        return false;
+    }
+
+    if (git.trim() === '') {
+        return false;
+    }
+
+    if (git !== git.trim()) {
+        return false;
+    }
+
+    return true;
+}
 
 
