@@ -47,9 +47,6 @@ async function envioForm(git) {
         resultado.appendChild(p1)
 
         const achaUser = await fetch(`https://api.github.com/users/${git}`)
-        if(!achaUser.ok) {
-            throw new Error('Erro ao consultar o usuario na API')
-        }
 
         if(achaUser.status === 404) {
             throw new Error('Perfil GitHub não encontrado!')
@@ -59,10 +56,16 @@ async function envioForm(git) {
             throw new Error('Limite de requisições da API atingido! Tente novamente mais tarde!')
         }
 
+        if(!achaUser.ok) {
+            throw new Error('Erro ao consultar o usuario na API')
+        }
+
         const dados = await achaUser.json()
         if(dados.erro) {
             throw new Error('Perfil GitHub não encontrado!')
         }    
+        resultado.textContent = ''
+        renderizarPerfil(dados)
 
     } catch (error) {
             resultado.textContent = ''
@@ -73,5 +76,28 @@ async function envioForm(git) {
     } finally {
         ligarItens()
     }
+}
+
+function renderizarPerfil(dados) {
+    const img = document.createElement('img')
+    const nome = document.createElement('p')
+    const bio = document.createElement('p')
+    const seguidores = document.createElement('p')
+    const targ = document.createElement('a')
+
+    img.classList.add('img-git')
+    nome.classList.add('dados-git')
+    bio.classList.add('dados-git')
+    seguidores.classList.add('dados-git')
+    targ.classList.add('dados-git')
+    targ.target = '_blank'
+    targ.rel = 'noopener noreferrer'
+
+    img.src = dados.avatar_url
+    img.alt = dados.name || dados.login
+    nome.innerText = dados.name || dados.login
+    bio.innerText = dados.bio || 'Sem biografia'
+    seguidores.innerText = `${dados.followers} ${dados.following} ${dados.public_repos}`
+    targ.innerText = dados.html_url
 }
 
