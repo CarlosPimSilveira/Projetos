@@ -46,16 +46,24 @@ async function envioForm(git) {
         p1.innerText = 'Buscando perfil GitHub!'
         resultado.appendChild(p1)
 
-        const achaUser = await fetch(`https://api.github.com/users/${nome}`)
+        const achaUser = await fetch(`https://api.github.com/users/${git}`)
         if(!achaUser.ok) {
             throw new Error('Erro ao consultar o usuario na API')
+        }
+
+        if(achaUser.status === 404) {
+            throw new Error('Perfil GitHub não encontrado!')
+        }
+
+        if(achaUser.status === 403) {
+            throw new Error('Limite de requisições da API atingido! Tente novamente mais tarde!')
         }
 
         const dados = await achaUser.json()
         if(dados.erro) {
             throw new Error('Perfil GitHub não encontrado!')
         }    
-        
+
     } catch (error) {
             resultado.textContent = ''
         const p7 = document.createElement('p')
