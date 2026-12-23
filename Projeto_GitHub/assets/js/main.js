@@ -1,10 +1,11 @@
 const form = document.querySelector('#formGit')
-const txtCEP = document.querySelector('#txtPerfil')
+const txtGit = document.querySelector('#txtPerfil')
 const btnEnviar = document.querySelector('.btnEnviar')
 const resultado = document.querySelector('.Resultado')
 
 form.addEventListener('submit', (evento) => {
     evento.preventDefault()
+    envioForm(txtGit.value)
 })
 
 function validarGit(git) {
@@ -23,4 +24,21 @@ function validarGit(git) {
     return true;
 }
 
+function desligaItens() {
+    btnEnviar.disabled = true;
+}
+
+function ligarItens() {
+    btnEnviar.disabled = false;
+}
+
+async function envioForm(git) {
+    try {
+        
+    } catch (error) {
+        
+    } finally {
+        ligarItens()
+    }
+}
 
